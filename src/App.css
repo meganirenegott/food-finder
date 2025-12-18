@@ -1,0 +1,323 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito:wght@400;600&display=swap');
+
+:root {
+  --ghibli-sky: #a3d9f5;
+  --ghibli-cream: #fdf6ec;
+  --ghibli-forest: #3a5f56;
+  --ghibli-moss: #6c8b74;
+  --ghibli-shadow: rgba(58, 95, 86, 0.15);
+  --ghibli-highlight: rgba(163, 217, 245, 0.8);
+}
+
+.app {
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 3.5rem 1.75rem 4.5rem;
+  background: linear-gradient(180deg, var(--ghibli-sky) 0%, #d6e7f2 48%, var(--ghibli-cream) 100%);
+  color: var(--ghibli-forest);
+}
+
+.app__hero {
+  width: min(960px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+}
+
+.app__header {
+  text-align: left;
+  max-width: 720px;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.app__header h1 {
+  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+  font-size: clamp(2.5rem, 3vw + 1.5rem, 3.6rem);
+  margin-bottom: 1rem;
+  letter-spacing: 0.04em;
+}
+
+.app__header p {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: rgba(58, 95, 86, 0.8);
+}
+
+.app__logo {
+  width: clamp(120px, 12vw, 160px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 12px 24px rgba(58, 95, 86, 0.18));
+  border-radius: 18px;
+}
+
+.app__title {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.produce-grid {
+  width: min(840px, 100%);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+}
+
+.produce-grid--carousel {
+  width: min(100%, 1100px);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(280px, 360px);
+  overflow-x: auto;
+  gap: 1.75rem;
+  padding-bottom: 1rem;
+  scroll-snap-type: x mandatory;
+}
+
+.produce-grid--carousel .produce-card {
+  scroll-snap-align: center;
+  min-width: 280px;
+}
+
+.view-pattern {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(58, 95, 86, 0.35);
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.85), rgba(163, 217, 245, 0.35));
+  color: var(--ghibli-forest);
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  margin: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.view-pattern:hover,
+.view-pattern:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(58, 95, 86, 0.18);
+  border-color: rgba(58, 95, 86, 0.55);
+  outline: none;
+}
+
+.view-pattern[aria-pressed='true'] {
+  background: linear-gradient(120deg, rgba(163, 217, 245, 0.6), rgba(255, 255, 255, 0.85));
+  border-color: rgba(163, 217, 245, 0.65);
+}
+
+.view-pattern-wrapper {
+  width: min(960px, 100%);
+  display: flex;
+  justify-content: flex-end;
+  margin: 1.25rem auto 1.25rem;
+}
+
+.app__hero + .filters {
+  margin-top: 1.5rem;
+}
+
+.filters {
+  width: min(960px, 100%);
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 1.5rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: 20px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.86), rgba(253, 246, 236, 0.94));
+  box-shadow: 0 12px 28px var(--ghibli-shadow);
+  backdrop-filter: blur(7px);
+}
+
+.filters__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.filters__group label {
+  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+}
+
+.filters__group select {
+  appearance: none;
+  padding: 0.65rem 0.85rem;
+  border-radius: 14px;
+  border: 1px solid rgba(58, 95, 86, 0.25);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 2px 6px rgba(58, 95, 86, 0.08);
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  color: var(--ghibli-forest);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;
+}
+
+.filters__group select:focus {
+  outline: none;
+  border-color: rgba(58, 95, 86, 0.55);
+  box-shadow: 0 0 0 4px rgba(163, 217, 245, 0.35);
+}
+
+@media (max-width: 640px) {
+  .app__hero {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .app__hero .view-pattern {
+    align-self: center;
+    margin-top: 0.5rem;
+  }
+
+  .view-pattern-wrapper {
+    justify-content: center;
+    margin: 1rem auto;
+  }
+
+  .app__header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .app__title {
+    align-items: center;
+  }
+
+  .filters {
+    padding: 1.2rem 1rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .filters__group {
+    flex: 1 1 240px;
+    min-width: min(100%, 240px);
+  }
+}
+
+.produce-card {
+  background: linear-gradient(160deg, rgba(253, 246, 236, 0.92), rgba(255, 255, 255, 0.85));
+  border-radius: 22px;
+  box-shadow: 0 14px 36px var(--ghibli-shadow);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, box-shadow 0.24s ease;
+}
+
+.produce-card figcaption {
+  padding: 1.85rem 2rem 1.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.deal-card__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.deal-card__title {
+  margin: 0;
+  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+  font-size: 1.4rem;
+  color: var(--ghibli-forest);
+}
+
+.deal-card__price {
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--ghibli-forest);
+}
+
+.deal-card__price small {
+  margin-left: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(58, 95, 86, 0.75);
+}
+
+.deal-card__store {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ghibli-moss);
+}
+
+.deal-card__details {
+  margin: 0;
+  font-size: 0.95rem;
+  color: rgba(58, 95, 86, 0.75);
+}
+
+.deal-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: rgba(58, 95, 86, 0.7);
+}
+
+.deal-card__badge {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.deal-card__badge--confirmed {
+  background: rgba(108, 139, 116, 0.18);
+  color: var(--ghibli-forest);
+  border: 1px solid rgba(108, 139, 116, 0.45);
+}
+
+.deal-card__badge--pending {
+  background: rgba(163, 217, 245, 0.18);
+  color: var(--ghibli-forest);
+  border: 1px solid rgba(163, 217, 245, 0.45);
+}
+
+.produce-card:hover,
+.produce-card:focus-within {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 38px rgba(58, 95, 86, 0.22);
+}
+
+.produce-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.produce-card figcaption {
+  padding: 1.1rem 1.5rem 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ghibli-moss);
+}
